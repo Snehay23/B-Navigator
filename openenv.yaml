@@ -1,0 +1,31 @@
+name: bureaucracy_navigator_env
+description: >
+  A real-world simulation environment where an AI agent navigates bureaucratic processes 
+  such as passport applications, document verification, and rejection recovery.
+
+observation_space:
+  type: dict
+  description: Contains task details, required documents, and current progress.
+
+action_space:
+  type: dict
+  description: Actions include submitting documents and navigating steps.
+
+tasks:
+  - name: document_completion_easy
+    difficulty: easy
+
+  - name: process_navigation_medium
+    difficulty: medium
+
+  - name: rejection_recovery_hard
+    difficulty: hard
+
+reward:
+  description: >
+    Reward is given for correct actions, penalized for incorrect or repeated actions,
+    and bonus for successful task completion.
+
+evaluation:
+  metric: score
+  range: [0.0, 1.0]
